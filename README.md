@@ -35,11 +35,15 @@ cannot detect WMPF version from path
 
 我把当前使用的 First 1.1.4 `gui_web` 界面作为发行版基线，保留原有的小程序、Hook、云函数、提取和 MCP 功能。网页调试入口使用 1.1.4 已有的 `page_debugger`、`target_bridge` 和 `browser_cdp` 模块。
 
-下载 [v0.3.0 最新 UI 网页调试版](https://github.com/Kun686/First/releases/tag/v0.3.0)。压缩包内的启动脚本会先写入当前 WMPF Hook 和偏移配置，再启动 1.1.4 界面。
+我在 [Kun686/First](https://github.com/Kun686/First) 维护下载、说明和反馈入口。Windows x64 用户可在 [最新发行页](https://github.com/Kun686/First/releases/latest) 下载 `First-v0.3.2-latest-ui-webdebug.zip`。下载完整 ZIP 后解压到同一个文件夹，保留其中的启动脚本、EXE 和配套文件。发行页也提供 SHA256 校验文件。
+
+v0.3.2 的界面已在 Windows x64 上启动验证。这个包包含 WMPF 26513 的配套配置，其他微信或 WMPF 版本的兼容性需要另行验证。界面能够打开也不代表微信内置网页的 DevTools 已连通。
+
+现有 v0.3.2 EXE 内嵌 First 1.1.4 的界面，部分项目、更新和反馈链接仍指向上游或预留地址。请从本仓库的首页查询维护信息。
 
 ## 运行源码
 
-环境要求为 Python 3.10 或更高版本。Windows 下可以运行：
+本仓库的可编辑源码是早期版本，运行 `gui.py` 会打开早期 PySide6 界面。源码运行需要 Python 3.10 或更高版本。Windows 下可以运行：
 
 ```powershell
 uv sync
@@ -52,21 +56,7 @@ uv sync
 python gui.py
 ```
 
-打开微信小程序后，在最新 UI 中点击启动，再用 Chrome 或 Edge 打开：
-
-```text
-devtools://devtools/bundled/inspector.html?ws=127.0.0.1:62000
-```
-
-微信内置网页的使用步骤是：
-
-1. 先启动 First 调试服务。
-2. 在微信里打开需要分析的网页链接。
-3. 在最新 UI 的网页调试入口中连接页面目标。
-4. 选择微信内置网页目标并建立独立页面调试会话。
-5. 点击 F12 或“打开 DevTools”，在 Chrome 或 Edge 中查看网页的 Console、Network 和 Sources。
-
-网页目标来自微信当前调试会话。若列表为空，先让微信内网页完成加载，再重新连接目标。关闭微信网页或调试服务会断开该目标。
+1.1.4 界面的网页目标列表依赖有效的调试会话。当前发行版未验证普通微信网页单独打开时能否直接用 F12 呼出 DevTools。
 
 如果只需要后台调试服务，不需要界面，可以运行：
 
